@@ -13,8 +13,22 @@ import (
 func runInit(args []string) error {
 	reader := bufio.NewReader(os.Stdin)
 
+	// End of support: gtt takes no new users, they go straight to DRACO. A user
+	// who already has a config can still re-run the wizard (e.g. to rotate an
+	// expired token) so nobody is locked out before they migrate.
+	path, pathErr := config.ConfigPath()
+	if pathErr == nil {
+		if _, statErr := os.Stat(path); os.IsNotExist(statErr) {
+			fmt.Println(clYellow + clBold + "gtt ya no acepta configuraciones nuevas." + clReset)
+			fmt.Println("Su reemplazo es DRACO, con los mismos comandos.")
+			fmt.Println()
+			printInstallSteps(os.Stdout)
+			return nil
+		}
+	}
+
 	// Warn if config already exists before overwriting
-	if path, err := config.ConfigPath(); err == nil {
+	if pathErr == nil {
 		if _, statErr := os.Stat(path); statErr == nil {
 			fmt.Printf("\nYa existe una configuración en %s\n", path)
 			fmt.Print("¿Sobreescribir? [s/N]: ")
@@ -72,7 +86,7 @@ func runInit(args []string) error {
 		return fmt.Errorf("error guardando configuración: %w", err)
 	}
 
-	path, _ := config.ConfigPath()
+	path, _ = config.ConfigPath()
 	fmt.Printf("\n"+clGreen+"✓"+clReset+" Configuración guardada en %s\n", path)
 
 	// Verify credentials work before proceeding — catches typos in email/token early.

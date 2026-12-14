@@ -98,6 +98,12 @@ func main() {
 		}
 	}
 
+	// End of support: from 01/01/2027 a red notice and a once-a-day
+	// confirmation come before the command; declining runs nothing.
+	if !cmd.SunsetGate(os.Args[1:]) {
+		os.Exit(0)
+	}
+
 	err := cmd.Execute()
 
 	if doCheck {
@@ -116,6 +122,9 @@ func main() {
 			}
 		}
 	}
+
+	// Last thing on screen: the end-of-support notice (stderr, terminal only).
+	cmd.PrintSunsetNotice(os.Args[1:])
 
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "\nError: %v\n", err)

@@ -19,7 +19,8 @@ func runUpdate(_ []string) error {
 	}
 
 	if latest == "" {
-		fmt.Println(clGreen + "✓" + clReset + " Ya tienes la versión más reciente.")
+		fmt.Println(clGreen + "✓" + clReset + " Ya tienes la última versión de gtt, y no habrá más:")
+		fmt.Println("  gtt fue reemplazado por DRACO. Para pasarte: " + clCyan + "gtt draco" + clReset)
 		return nil
 	}
 

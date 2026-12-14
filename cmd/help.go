@@ -3,8 +3,10 @@ package cmd
 import (
 	"fmt"
 	"runtime"
+	"time"
 
 	"github.com/geomark27/deploy-doc/internal/build"
+	"github.com/geomark27/deploy-doc/internal/sunset"
 )
 
 // commandHelp maps every command (and its aliases) to its detailed help, shown
@@ -22,6 +24,7 @@ var commandHelp = map[string]func(){
 	"backlog":  printBacklogUsage,
 	"skill":    printSkillUsage,
 	"update":   printUpdateUsage,
+	"draco":    printDracoUsage,
 }
 
 // isHelpArg reports whether arg asks for help.
@@ -62,6 +65,7 @@ func configPathHint() string {
 // The detail of each command lives in its own help (gtt help <comando>).
 func printUsage() {
 	fmt.Printf(clCyan+clBold+"gtt %s"+clReset+" — Documentación de despliegues en Atlassian y backlog técnico\n\n", build.Version)
+	fmt.Print(sunsetHelpLine() + "\n\n")
 
 	helpSection("Uso:")
 	fmt.Print("  gtt <comando> [flags]\n")
@@ -81,6 +85,7 @@ func printUsage() {
 	fmt.Print("  skill             Skill backlog-tareas para Claude Code: status, install, diff, reset\n\n")
 
 	helpSection("Mantenimiento:")
+	fmt.Print("  draco             Cómo pasarte a DRACO, el reemplazo de gtt\n")
 	fmt.Print("  update            Actualiza gtt a la última versión\n")
 	fmt.Print("  version           Muestra la versión instalada\n\n")
 
@@ -101,6 +106,8 @@ func printInitUsage() {
 
 	helpSection("Uso:")
 	fmt.Print("  gtt init\n\n")
+	fmt.Print("  " + clYellow + "Fin de soporte:" + clReset + " sin una configuración previa, init ya no configura y\n")
+	fmt.Print("  muestra cómo instalar DRACO (gtt draco). Con configuración, sigue funcionando.\n\n")
 	fmt.Print("  Asistente interactivo, sin flags. Valida el token contra Atlassian antes de\n")
 	fmt.Print("  guardar. Si ya existe una configuración, pregunta antes de sobrescribirla\n")
 	fmt.Print("  (por defecto No); los proyectos configurados se conservan siempre.\n\n")
@@ -231,4 +238,28 @@ func printUpdateUsage() {
 	fmt.Print("  y reemplaza el binario instalado. Sin flags.\n\n")
 	fmt.Print("  gtt avisa al ejecutar cualquier comando cuando hay una versión nueva (como mucho\n")
 	fmt.Print("  una consulta cada 24 h). Para desactivar el aviso: GTT_NO_UPDATE_CHECK=1\n")
+}
+
+func printDracoUsage() {
+	helpTitle("gtt draco", "Cómo pasarte a DRACO, el reemplazo de gtt")
+
+	helpSection("Uso:")
+	fmt.Print("  gtt draco\n\n")
+	fmt.Print("  Muestra el comando de instalación de DRACO para tu sistema, el enlace a sus\n")
+	fmt.Print("  releases y la equivalencia de comandos. No instala nada por sí mismo: el\n")
+	fmt.Print("  comando se copia y se ejecuta a mano. Si DRACO ya está instalado, lo indica.\n\n")
+
+	helpSection("Fin de soporte:")
+	fmt.Print("  Hasta el " + sunset.LastDayLabel + " cada comando termina con un aviso. Desde el " + sunset.EndLabel + "\n")
+	fmt.Print("  cada comando empieza con un aviso y, una vez al día, pide confirmar antes de\n")
+	fmt.Print("  continuar. Los avisos van a stderr y solo a una terminal: no afectan la salida\n")
+	fmt.Print("  redirigida, los pipes ni los scripts.\n")
+}
+
+// sunsetHelpLine is the end-of-support line at the top of the general help.
+func sunsetHelpLine() string {
+	if sunset.Expired(time.Now()) {
+		return clr(clRed+clBold, "gtt no tiene soporte desde el "+sunset.EndLabel+". Pásate a DRACO: gtt draco")
+	}
+	return clr(clYellow+clBold, "gtt deja de tener soporte el "+sunset.LastDayLabel+". Pásate a DRACO: gtt draco")
 }

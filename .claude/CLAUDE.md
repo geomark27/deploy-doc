@@ -21,6 +21,7 @@ Commands:
 | `update` | Self-update from GitHub Releases, with SHA-256 verification. |
 | `backlog scan` | Detects technical debt in a local repo (hotspots by churn, markers, large files, untested classes, `composer audit` with `--deps`). Read-only, offline by default, needs no Atlassian credentials (`config.LoadLocal`). |
 | `skill` | `status` (default), `install`, `diff`, `reset`. Manages the `backlog-tareas` Claude Code skill embedded in the binary. |
+| `draco` | Shows how to move to DRACO, gtt's replacement: installer one-liner per OS, releases link, command equivalences. Prints, never installs. |
 | `version`, `help` | — |
 
 ## Commands
@@ -92,6 +93,16 @@ never overwritten (the official file is left as `*.nuevo`), and a newer one is
 never downgraded. `local.md` is the user's and is never written after creation.
 Editing the skill is editing shipped content: it follows the same no-corporate-
 data rule as the code (P-008) — team specifics go in `local.md`.
+
+**End of support** (v1.6.0): gtt is replaced by DRACO (same commands and
+flags; `draco init` imports gtt's config). Last supported day 31/12/2026,
+in `internal/sunset` (pure policy: dates, `Equivalent`, daily confirmation in
+`~/.config/gtt/sunset.json`) and `cmd/sunset.go` (rendering). `main.go` calls
+`cmd.SunsetGate` before the command (from 01/01/2027: red box + once-a-day
+`[s/N]`, declining runs nothing) and `cmd.PrintSunsetNotice` after it. Notices
+go to stderr, terminal only; never in `version`/help/`draco`; `update` never
+asks. There is deliberately no env var to silence them. `init` without an
+existing config refuses and points to DRACO.
 
 **Update notice**: served from `~/.config/gtt/version_check.json`, refreshed in
 the background at most once per 24h, suppressed when stdout is not a TTY or when

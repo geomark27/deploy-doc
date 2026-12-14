@@ -47,6 +47,7 @@ var commands = map[string]func([]string) error{
 	"f":        runFetch,
 	"backlog":  runBacklog,
 	"skill":    runSkill,
+	"draco":    runDraco,
 }
 
 // Execute is the entry point for the CLI.
