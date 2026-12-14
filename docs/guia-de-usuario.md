@@ -2,6 +2,15 @@
 
 `gtt` es una herramienta de línea de comandos que genera automáticamente documentos de despliegue en Confluence a partir de un issue de Jira y los commits de Git correspondientes.
 
+> **⚠ Fin de soporte.** `gtt` tiene soporte hasta el **31/12/2026**. Desde el
+> **01/01/2027** no recibirá más versiones. Su reemplazo es **DRACO**, con los
+> mismos comandos y flags; `draco init` importa la configuración de gtt.
+> Ejecuta `gtt draco` para ver cómo instalarlo, o directamente:
+>
+> - Linux, macOS y WSL: `curl -fsSL https://raw.githubusercontent.com/kaelence-01/draco-hq/main/scripts/install.sh | sh`
+> - Windows (PowerShell): `iwr -useb https://raw.githubusercontent.com/kaelence-01/draco-hq/main/scripts/install.ps1 | iex`
+> - Binarios: https://github.com/kaelence-01/draco-hq/releases
+
 ---
 
 ## Índice
@@ -17,6 +26,7 @@
   - [backlog scan](#backlog-scan)
   - [skill](#skill)
   - [update](#update)
+  - [draco](#draco)
   - [version](#version)
   - [help](#help)
 - [Flujo de trabajo típico](#flujo-de-trabajo-típico)
@@ -164,6 +174,8 @@ gtt init
 ```
 
 No recibe flags. Es un asistente interactivo que guía campo por campo. Si ya existe una configuración guardada, pregunta si deseas sobreescribirla (`[s/N]`, por defecto No). Los proyectos configurados se conservan siempre.
+
+> **Fin de soporte (v1.6.0+):** sin una configuración previa, `init` ya no configura: muestra cómo instalar DRACO. Con una configuración existente sigue funcionando, por ejemplo para cambiar un token vencido.
 
 ---
 
@@ -489,6 +501,29 @@ Descarga el binario de la última versión desde GitHub Releases y reemplaza el 
 > ```
 > Nueva versión disponible: v1.1.1  →  ejecuta: gtt update
 > ```
+
+Desde v1.6.0, si ya tienes la última versión, `update` indica que no habrá más versiones de gtt y sugiere `gtt draco`.
+
+---
+
+### draco
+
+Muestra cómo pasarte a DRACO, el reemplazo de gtt.
+
+```bash
+gtt draco
+```
+
+Muestra el comando de instalación para tu sistema (y el del otro), el enlace a los releases de DRACO y la equivalencia de comandos (`gtt g ...` → `draco g ...`). **No instala nada por sí mismo**: el comando se copia y se ejecuta a mano. Si DRACO ya está instalado, lo indica y sugiere `draco init`, que importa tu configuración de gtt.
+
+**Avisos de fin de soporte:**
+
+| Período | Qué pasa al usar gtt |
+|---|---|
+| Hasta el 31/12/2026 | Cada comando termina con un aviso amarillo: días restantes y el mismo comando en DRACO. |
+| Desde el 01/01/2027 | Cada comando empieza con un aviso rojo y, **una vez al día**, pregunta `¿Continuar con gtt de todas formas? [s/N]`. Por defecto No: el comando no se ejecuta y se muestra cómo seguir en DRACO. |
+
+Los avisos van a stderr y solo cuando hay una terminal: no aparecen en la salida redirigida, en pipes ni en CI, y un script nunca se queda esperando la pregunta. No aparecen en `version`, `help`, `-h` ni en `gtt draco`. `update` muestra el aviso pero nunca pregunta. La confirmación del día se guarda en `~/.config/gtt/sunset.json`.
 
 ---
 

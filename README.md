@@ -3,6 +3,15 @@
 CLI para generar documentos de despliegue en Confluence automáticamente,
 basándose en commits de Bitbucket e issues de Jira.
 
+> **⚠ Fin de soporte.** `gtt` tiene soporte hasta el **31/12/2026**. Desde el
+> **01/01/2027** no recibirá más versiones. Su reemplazo es **DRACO**, con los
+> mismos comandos y flags; `draco init` importa la configuración de gtt.
+> Ejecuta `gtt draco` para ver cómo instalarlo, o directamente:
+>
+> - Linux, macOS y WSL: `curl -fsSL https://raw.githubusercontent.com/kaelence-01/draco-hq/main/scripts/install.sh | sh`
+> - Windows (PowerShell): `iwr -useb https://raw.githubusercontent.com/kaelence-01/draco-hq/main/scripts/install.ps1 | iex`
+> - Binarios: https://github.com/kaelence-01/draco-hq/releases
+
 ## Requisitos
 
 - Git instalado en el sistema
